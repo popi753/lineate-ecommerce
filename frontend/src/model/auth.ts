@@ -67,7 +67,7 @@ export async function onLogin({ data }: onLoginProps): Promise<authResponse> {
   }
 }
 
-export async function onProfile(token: string): Promise<Omit<authResponse, "token">> {
+export async function onCheckProfile(token: string): Promise<Omit<authResponse, "token">> {
   try {
     const result = await indexFetch({
       uri: "auth/profile",

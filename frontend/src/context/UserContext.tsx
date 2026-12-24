@@ -58,6 +58,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
     setUser(null);
     window.localStorage.removeItem("user");
     window.localStorage.removeItem("token");
+    window.location.reload();
   }, []);
 
   const value = useMemo(

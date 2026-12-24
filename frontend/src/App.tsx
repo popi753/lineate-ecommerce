@@ -2,11 +2,28 @@ import { Route, Routes } from "react-router"
 import { Auth, Missing } from "@/routes"
 import { Layout } from "@/components"
 import { useUser } from "@/context";
+import { useEffect } from "react";
+import { onCheckProfile } from "./model/auth";
 
 function App() {
 
-  const { user } = useUser();
+  const { user, login } = useUser();
   const loggedIn = Boolean(user);
+
+  useEffect(() => {
+    if (!loggedIn) {
+      const token = window.localStorage.getItem("token");
+      if (token) {
+        onCheckProfile(token).then((response) => {
+          if (response) {
+            login(response, token);
+          } else {
+            window.localStorage.removeItem("token");
+          }
+        });
+      }
+    }
+  }, [loggedIn, login]);
 
   return (
     <>
