@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Register } from '@/components'
+import { Register, Login } from '@/components'
 
 export default function Auth() {
     const [haveAcc, setHaveAcc] = useState<boolean>(false);
@@ -12,9 +12,9 @@ export default function Auth() {
                     : "Registration"}</h1>
 
                 <div className='flex flex-col  gap-12 w-96'>
-                    
+
                     {haveAcc ?
-                        <>Login</>
+                        <Login setHaveAcc={setHaveAcc} />
                         : <Register setHaveAcc={setHaveAcc} />}
                 </div>
             </div>

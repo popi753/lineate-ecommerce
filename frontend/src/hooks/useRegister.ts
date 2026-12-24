@@ -48,7 +48,7 @@ export default function useRegister() {
         );
       }
 
-      if (form.email.value === "" || form.email.value.length < 3) {
+      if (form.email.value === "" || form.email.value.length < 6) {
         form.email.setCustomValidity(
           form.email.value.length < 6
             ? "The email must contain at least 6 characters."
@@ -63,7 +63,7 @@ export default function useRegister() {
       ) {
         form.password.setCustomValidity(
           form.password.value.length < 8 || form.password.value.length > 20
-            ? "The password must contain at least 8 characters."
+            ? "The password must contain at least 8 characters and no more than 20."
             : "",
         );
       }
@@ -95,7 +95,7 @@ export default function useRegister() {
 
       onRegister({ data })
         .then((result) => {
-          login({ username: data.username, email: data.email }, result.token);
+          login({ username: result.username, email: result.email }, result.token);
           navigate("/");
         })
         .catch((error) => {
