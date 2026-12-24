@@ -66,3 +66,19 @@ export async function onLogin({ data }: onLoginProps): Promise<authResponse> {
     throw error;
   }
 }
+
+export async function onProfile(token: string): Promise<Omit<authResponse, "token">> {
+  try {
+    const result = await indexFetch({
+      uri: "auth/profile",
+      method: "GET",
+      headers: {
+        "authorization": `Bearer ${token}`,
+      }
+    });
+    return result;
+  } catch (error: unknown) {
+    console.log("Profile fetch failed in model:", error);
+    throw error;
+  }
+}
