@@ -1,4 +1,4 @@
-import { ListingPageHeader, FilterApplied } from "@/components"
+import { ListingPageHeader, FilterApplied, ListingPageContent } from "@/components"
 import { useListingPage } from '@/hooks';
 
 export default function ListingPage() {
@@ -11,7 +11,10 @@ export default function ListingPage() {
         setFrom,
         setTo,
         sort,
-        setSort
+        setSort,
+        page,
+        setPage,
+        pageArr,
     } = useListingPage();
 
     return (
@@ -31,6 +34,13 @@ export default function ListingPage() {
                             {(from || to) &&
                                 <FilterApplied from={from} setFrom={setFrom} to={to} setTo={setTo} />
                             }
+                            <ListingPageContent
+                                products={data?.products ?? []}
+                                meta={data?.meta}
+                                page={page}
+                                setPage={setPage}
+                                pageArr={pageArr}
+                            />
                         </>
                 }
             </div>
