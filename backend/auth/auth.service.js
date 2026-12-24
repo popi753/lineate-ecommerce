@@ -52,3 +52,23 @@ export const loginService = async (req, res) => {
     }
 };
 
+export const profileService = async (req, res) => {
+    try {
+        const id = req.userId;
+
+        const authdb = fs.readFileSync(AUTH_DB_PATH, 'utf8');
+        const parsedAuthdb = JSON.parse(authdb);
+
+        const foundUser = parsedAuthdb.find(user => user.id === id);
+
+        if (!foundUser) {
+            return res.status(404).json({ success: false, message: "User not found" });
+        }
+
+        res.status(200).json({ success: true, message: "Profile data fetched successfully", user: foundUser });
+
+    } catch (error) {
+        return res.status(500).json({ success: false, message: "Failed to fetch profile data" });
+    }
+}
+

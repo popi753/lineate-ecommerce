@@ -1,7 +1,10 @@
 import fs from 'fs';
+import jwt from 'jsonwebtoken';
 import { registerValidation, loginValidation } from "./auth.validation.js";
 import { verifyPassword } from "./auth.helpers.js";
 import { AUTH_DB_PATH } from "../config/paths.js";
+
+import "dotenv/config";
 
 export const registerMiddleware = async (req, res, next) => {
     try {
@@ -75,6 +78,7 @@ export const loginMiddleware = async (req, res, next) => {
         }
 
         req.body = foundUser;
+        //delete later
         console.log("validated for login")
         next();
     } catch (error) {
@@ -82,4 +86,30 @@ export const loginMiddleware = async (req, res, next) => {
     }
 
 };
+
+export const checkProfileMiddleware = async (req, res, next) => {
+    try {
+        const header = req.headers["authorization"];
+        if (!header) {
+            return res.status(400).json({ message: "Token was not provided" });
+        }
+
+        const token = header.split(" ")[1];
+
+        const payload = await jwt.verify(token, process.env.JWT_SECRET);
+
+        if (!payload.id) {
+            return res.status(400).json({ message: "Token was not verified" });
+        }
+
+        req.userId = payload.id;
+
+        //delete later
+        console.log("token validated")
+        next();
+    } catch (error) {
+        return res.status(500).json({ message: "Failed to validate profile data", errors: error });
+    }
+}
+
 
