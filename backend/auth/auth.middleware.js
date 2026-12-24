@@ -1,0 +1,49 @@
+import fs from 'fs';
+import { registerValidation } from "./auth.validation.js";
+import { AUTH_DB_PATH } from "../config/paths.js";
+
+export const registerMiddleware = async (req, res, next) => {
+    try {
+        const { error, value } = registerValidation.validate(req.body || {}, { abortEarly: false, errors: { wrap: { label: '' } } },)
+
+        if (error) {
+            const errorObj = {}
+            error.details.forEach(element => {
+                errorObj[element.path[0]] = element.message[0].toUpperCase() + element.message.slice(1)
+            });
+            const passwordsDontMatch = value.password !== value.password_confirmation;
+            if (passwordsDontMatch) {
+                errorObj.password = "Passwords do not match";
+                errorObj.password_confirmation = "Passwords do not match";
+            }
+            return res.status(400).json({ message: "Validation failed", errors: { ...errorObj } });
+        };
+
+        const customError = {};
+        const authdb = fs.readFileSync(AUTH_DB_PATH, 'utf8');
+
+        const parsedAuthdb = JSON.parse(authdb);
+
+        const existName = parsedAuthdb.some(user => user.username === value.username);
+        if (existName) {
+            customError.username = "User with this Username already exists";
+        }
+
+        const existEmail = parsedAuthdb.some(user => user.email === value.email);
+        if (existEmail) {
+            customError.email = "User with this Email already exists";
+        }
+
+        if (Object.keys(customError).length) {
+            return res.status(400).json({ message: "Validation failed", errors: customError });
+        };
+
+        req.body = value;
+        //delete later
+        console.log("validated for registration")
+        next();
+    } catch (error) {
+        return res.status(500).json({ message: "Failed to validate registration data", errors: customError });
+    }
+};
+

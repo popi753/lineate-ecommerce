@@ -5,6 +5,8 @@ import "dotenv/config";
 const app = express()
 const port = 3000
 
+import authRouter from "./auth/auth.controller.js";
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -21,6 +23,8 @@ app.use(
 app.get('/', (req, res) => {
   res.json({ success: true, message: "Server is running" })
 })
+
+app.use("/auth", authRouter);
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`)
