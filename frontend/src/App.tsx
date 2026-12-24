@@ -1,9 +1,17 @@
+import { Route, Routes } from "react-router"
+import { Missing } from "@/routes"
+import { Layout } from "@/components"
 
 function App() {
 
   return (
     <>
-      E-commerce
+      <Routes>
+        <Route path="/" element={<Layout />}>
+
+        </Route>
+        <Route path="*" element={<Missing />} />
+      </Routes>
     </>
   )
 }
