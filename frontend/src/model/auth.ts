@@ -9,18 +9,60 @@ type onRegisterProps = {
   };
 };
 
-export async function onRegister({ data }: onRegisterProps) {
+type authResponse = {
+  token: string;
+  username: string;
+  email: string;
+};
+
+export async function onRegister({
+  data,
+}: onRegisterProps): Promise<authResponse> {
   try {
     const result = await indexFetch({
       uri: "auth/register",
       method: "POST",
       body: data,
     });
-    window.localStorage.setItem("token", result.token);
     return result;
   } catch (error) {
     console.log("Registration failed in model:", error);
-    alert("Registration failed. Please try again later.");
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "message" in error &&
+      error.message !== "validation failed"
+    ) {
+      alert("Login failed. Please try again later.");
+    }
+
+    throw error;
+  }
+}
+
+type onLoginProps = {
+  data: { email: string; password: string };
+};
+
+export async function onLogin({ data }: onLoginProps): Promise<authResponse> {
+  try {
+    const result = await indexFetch({
+      uri: "auth/login",
+      method: "POST",
+      body: data,
+    });
+    return result;
+  } catch (error: unknown) {
+    console.log("Login failed in model:", error);
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "message" in error &&
+      error.message !== "validation failed"
+    ) {
+      alert("Login failed. Please try again later.");
+    }
+
     throw error;
   }
 }
