@@ -1,13 +1,12 @@
-import { Route, Routes } from "react-router"
-import { Auth, Missing } from "@/routes"
-import { Layout } from "@/components"
+import { Routes, Route } from "react-router";
+import { Auth, ListingPage, Missing } from "@/routes";
+import { Layout } from "@/components";
 import { useUser } from "@/context";
 import { useEffect } from "react";
 import { onCheckProfile } from "./model/auth";
 
 function App() {
-
-  const { user, login } = useUser();
+   const { user, login } = useUser();
   const loggedIn = Boolean(user);
 
   useEffect(() => {
@@ -29,6 +28,7 @@ function App() {
     <>
       <Routes>
         <Route path="/" element={<Layout />}>
+          <Route index element={<ListingPage />} />
 
           {!loggedIn && (
             <Route path="/auth" element={<Auth />} />
