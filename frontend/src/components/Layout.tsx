@@ -1,6 +1,11 @@
 import { Outlet, Link } from "react-router"
+import { useUser } from "@/context";
+import { AvatarIcon } from "@/components";
 
 export default function Layout() {
+
+    const { user } = useUser();
+    const loggedIn = Boolean(user);
 
     return (
         <>
@@ -11,6 +16,16 @@ export default function Layout() {
                             Lineate E-commerce
                         </span>
                     </Link>
+
+                    {!loggedIn &&
+                        <Link to={"/auth"}>
+                            <div className="flex gap-2">
+                                <AvatarIcon />
+                                Log in / register
+                            </div>
+                        </Link>
+                    }
+
                 </nav>
             </header>
             <main>
