@@ -3,11 +3,18 @@ import { BrowserRouter } from "react-router";
 import './index.css'
 import App from './App.tsx'
 import { UserProvider } from '@/context';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+
+const queryClient = new QueryClient()
 
 createRoot(document.getElementById('root')!).render(
-  <UserProvider>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </UserProvider>
+  <QueryClientProvider client={queryClient}>
+    <UserProvider>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </UserProvider>
+    <ReactQueryDevtools initialIsOpen={false} />
+  </QueryClientProvider >
 )
