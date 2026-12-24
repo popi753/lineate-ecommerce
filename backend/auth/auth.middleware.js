@@ -1,5 +1,6 @@
 import fs from 'fs';
-import { registerValidation } from "./auth.validation.js";
+import { registerValidation, loginValidation } from "./auth.validation.js";
+import { verifyPassword } from "./auth.helpers.js";
 import { AUTH_DB_PATH } from "../config/paths.js";
 
 export const registerMiddleware = async (req, res, next) => {
@@ -43,7 +44,42 @@ export const registerMiddleware = async (req, res, next) => {
         console.log("validated for registration")
         next();
     } catch (error) {
-        return res.status(500).json({ message: "Failed to validate registration data", errors: customError });
+        return res.status(500).json({ message: "Failed to validate registration data", errors: error });
     }
+};
+
+export const loginMiddleware = async (req, res, next) => {
+    try {
+        const { error, value } = loginValidation.validate(req.body || {}, { abortEarly: false, errors: { wrap: { label: '' } } },)
+
+        if (error) {
+            const errorObj = {}
+            error.details.forEach(element => {
+                errorObj[element.path[0]] = element.message[0].toUpperCase() + element.message.slice(1)
+            });
+            return res.status(400).json({ message: "Validation failed", errors: { ...errorObj } });
+        };
+
+        const authdb = fs.readFileSync(AUTH_DB_PATH, 'utf8');
+
+        const parsedAuthdb = JSON.parse(authdb);
+
+        const foundUser = parsedAuthdb.find(user => user.email === value.email);
+
+        if (!foundUser) {
+            return res.status(400).json({ message: "Validation failed", errors: { "email": "User with this Email does not exist" } });
+        }
+
+        if (foundUser && !(await verifyPassword(value.password, foundUser.password))) {
+            return res.status(400).json({ message: "Validation failed", errors: { "password": "Invalid password" } });
+        }
+
+        req.body = foundUser;
+        console.log("validated for login")
+        next();
+    } catch (error) {
+        return res.status(500).json({ message: "Failed to validate login data", errors: error });
+    }
+
 };
 

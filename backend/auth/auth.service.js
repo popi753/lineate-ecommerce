@@ -34,8 +34,21 @@ export const registerService = async (req, res) => {
         const token = jwt.sign({ id: newUser.id }, process.env.JWT_SECRET, { expiresIn: '24h' });
         fs.writeFileSync(AUTH_DB_PATH, JSON.stringify(parsedAuthdb, null, 2));
 
-        res.status(201).json({ success: true, message: "User registered successfully", token, username: newUser.username });
+        res.status(201).json({ success: true, message: "User registered successfully", token, username: newUser.username, email: newUser.email });
     } catch (error) {
         return res.status(500).json({ success: false, message: "Failed to register user" });
     }
 };
+
+export const loginService = async (req, res) => {
+    try {
+        const { id, username } = req.body;
+
+        const token = jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: '24h' });
+
+        res.status(200).json({ success: true, message: "User logged in successfully", token, username: newUser.username, email: newUser.email });
+    } catch (error) {
+        return res.status(500).json({ success: false, message: "Failed to log in user" });
+    }
+};
+
