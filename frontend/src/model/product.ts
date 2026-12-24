@@ -1,0 +1,39 @@
+import type { Product, Meta } from "@/types";
+import indexFetch from ".";
+
+export type onFetchProductsResult = {
+  products: Product[];
+  meta: Meta;
+};
+
+type onFetchProductsProps = {
+  page: string;
+  from?: string;
+  to?: string;
+  sort?: string;
+};
+
+export async function onFetchProducts({
+  page,
+  from,
+  to,
+  sort,
+}: onFetchProductsProps): Promise<onFetchProductsResult> {
+  const finaluri =
+    "product" +
+    (page ? "?page=" + page : "") +
+    (from ? (page ? "&" : "?") + "filter[price_from]=" + from : "") +
+    (to ? (page || from ? "&" : "?") + "filter[price_to]=" + to : "") +
+    (sort ? (page || from || to ? "&" : "?") + "sort=" + sort : "");
+
+  try {
+    const result = await indexFetch({
+      uri: finaluri,
+      method: "GET",
+    });
+    return result;
+  } catch (error) {
+    console.log("Products fetch failed in model:", error);
+    throw error;
+  }
+}
