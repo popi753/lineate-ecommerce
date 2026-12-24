@@ -5,7 +5,7 @@ import { onFetchProducts } from "@/model/product";
 
 export default function useListingPage() {
   const [searchParams] = useSearchParams();
-  const [page] = useState<string>(searchParams.get("page") || "");
+  const [page,] = useState<string>(searchParams.get("page") || "");
   const [from, setFrom] = useState<string>("");
   const [to, setTo] = useState<string>("");
   const [sort, setSort] = useState<string>("");
@@ -20,9 +20,11 @@ export default function useListingPage() {
     data,
     isLoading,
     isError,
+    from,
     setFrom,
+    to,
     setTo,
     sort,
-    setSort,
+    setSort
   };
 }
