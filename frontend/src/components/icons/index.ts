@@ -5,4 +5,5 @@ export { default as ArrowDown } from "./ArrowDown";
 export { default as CloseIcon } from "./CloseIcon";
 export { default as ArrowLeftIcon } from "./ArrowLeftIcon";
 export { default as ArrowRightIcon } from "./ArrowRightIcon";
+export { default as CartIcon } from "./CartIcon";
 

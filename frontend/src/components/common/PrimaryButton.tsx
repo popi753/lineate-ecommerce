@@ -14,7 +14,8 @@ export default function PrimaryButton({ size, children, ...props }: PrimaryButto
                     "h-10 px-5 py-2.5 text-sm": size === "small",
                     "h-14 px-14 py-4 text-base": size === "big"
                 })}>
-            <span className="font-bold text-sm leading-none capitalize">
+            <span
+                className="flex flex-row items-center justify-center gap-2 font-bold text-sm leading-none capitalize">
                 {children}
             </span>
         </button>
