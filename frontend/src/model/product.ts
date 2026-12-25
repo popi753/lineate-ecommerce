@@ -45,7 +45,7 @@ export async function onFetchProduct({
 }): Promise<{ product: EnrichedProduct }> {
   try {
     const result = await indexFetch({
-      uri: `product/${id}`,
+      uri: `products/${id}`,
       method: "GET",
     });
     return result;
