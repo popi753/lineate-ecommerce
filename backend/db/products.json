@@ -1,3 +1,366 @@
 [
-    
+  {
+    "id": 1,
+    "name": "Classic White T-Shirt",
+    "price": 19.99,
+    "img": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 2,
+    "name": "Blue Denim Jeans",
+    "price": 49.99,
+    "img": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 3,
+    "name": "Running Sneakers",
+    "price": 89.99,
+    "img": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 4,
+    "name": "Leather Wallet",
+    "price": 29.99,
+    "img": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 5,
+    "name": "Sunglasses",
+    "price": 34.99,
+    "img": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 6,
+    "name": "Backpack",
+    "price": 59.99,
+    "img": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 7,
+    "name": "Hoodie",
+    "price": 44.99,
+    "img": "https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 8,
+    "name": "Watch",
+    "price": 129.99,
+    "img": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 9,
+    "name": "Canvas Tote Bag",
+    "price": 24.99,
+    "img": "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 10,
+    "name": "Leather Boots",
+    "price": 119.99,
+    "img": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 11,
+    "name": "Baseball Cap",
+    "price": 22.99,
+    "img": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 12,
+    "name": "Yoga Pants",
+    "price": 39.99,
+    "img": "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 13,
+    "name": "Polo Shirt",
+    "price": 34.99,
+    "img": "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 14,
+    "name": "Crossbody Bag",
+    "price": 54.99,
+    "img": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 15,
+    "name": "Slip-On Shoes",
+    "price": 44.99,
+    "img": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 16,
+    "name": "Bomber Jacket",
+    "price": 89.99,
+    "img": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 17,
+    "name": "Silk Scarf",
+    "price": 27.99,
+    "img": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 18,
+    "name": "Gym Shorts",
+    "price": 24.99,
+    "img": "https://images.unsplash.com/photo-1591195853828-11db59a44f43?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 19,
+    "name": "Ankle Socks Pack",
+    "price": 12.99,
+    "img": "https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 20,
+    "name": "Trench Coat",
+    "price": 149.99,
+    "img": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 21,
+    "name": "Slim Fit Chinos",
+    "price": 44.99,
+    "img": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 22,
+    "name": "Knit Sweater",
+    "price": 54.99,
+    "img": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 23,
+    "name": "Flip Flops",
+    "price": 14.99,
+    "img": "https://images.unsplash.com/photo-1603487742131-4160ec999306?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 24,
+    "name": "Duffle Bag",
+    "price": 69.99,
+    "img": "https://images.unsplash.com/photo-1547949003-9792a18a2601?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 25,
+    "name": "Beanie Hat",
+    "price": 17.99,
+    "img": "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 26,
+    "name": "Linen Shirt",
+    "price": 37.99,
+    "img": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 27,
+    "name": "High Heel Pumps",
+    "price": 79.99,
+    "img": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 28,
+    "name": "Leather Belt",
+    "price": 22.99,
+    "img": "https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 29,
+    "name": "Puffer Vest",
+    "price": 64.99,
+    "img": "https://images.unsplash.com/photo-1604644401890-0bd678c83788?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 30,
+    "name": "Cargo Pants",
+    "price": 52.99,
+    "img": "https://images.unsplash.com/photo-1517445312882-bc9910d016b7?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 31,
+    "name": "Sports Bra",
+    "price": 29.99,
+    "img": "https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 32,
+    "name": "Oxford Shoes",
+    "price": 94.99,
+    "img": "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 33,
+    "name": "Fanny Pack",
+    "price": 19.99,
+    "img": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 34,
+    "name": "Denim Jacket",
+    "price": 74.99,
+    "img": "https://images.unsplash.com/photo-1601333144130-8cbb312386b6?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 35,
+    "name": "Maxi Dress",
+    "price": 59.99,
+    "img": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 36,
+    "name": "Swim Trunks",
+    "price": 27.99,
+    "img": "https://images.unsplash.com/photo-1565693413579-8ff3fdc1b03b?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 37,
+    "name": "Blazer",
+    "price": 109.99,
+    "img": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 38,
+    "name": "Sandals",
+    "price": 34.99,
+    "img": "https://images.unsplash.com/photo-1603487742131-4160ec999306?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 39,
+    "name": "Laptop Bag",
+    "price": 49.99,
+    "img": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 40,
+    "name": "Graphic Tee",
+    "price": 21.99,
+    "img": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 41,
+    "name": "Wool Coat",
+    "price": 179.99,
+    "img": "https://images.unsplash.com/photo-1548624313-0396c75e4b1a?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 42,
+    "name": "Ankle Boots",
+    "price": 99.99,
+    "img": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 43,
+    "name": "Bucket Hat",
+    "price": 18.99,
+    "img": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 44,
+    "name": "Pleated Skirt",
+    "price": 36.99,
+    "img": "https://images.unsplash.com/photo-1583496661160-fb5218afa9a3?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 45,
+    "name": "Compression Leggings",
+    "price": 42.99,
+    "img": "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 46,
+    "name": "Suede Loafers",
+    "price": 84.99,
+    "img": "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 47,
+    "name": "Windbreaker",
+    "price": 67.99,
+    "img": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 48,
+    "name": "Clutch Purse",
+    "price": 32.99,
+    "img": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 49,
+    "name": "Thermal Undershirt",
+    "price": 23.99,
+    "img": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 50,
+    "name": "Hiking Boots",
+    "price": 134.99,
+    "img": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 49,
+    "name": "Thermal Undershirt",
+    "price": 23.99,
+    "img": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  },
+  {
+    "id": 50,
+    "name": "Hiking Boots",
+    "price": 134.99,
+    "img": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=500",
+    "created_at": "2026-12-25T11:38:35.563+04:00"
+  }
 ]

@@ -20,7 +20,7 @@ export async function onFetchProducts({
   sort,
 }: onFetchProductsProps): Promise<onFetchProductsResult> {
   const finaluri =
-    "product" +
+    "products" +
     (page ? "?page=" + page : "") +
     (from ? (page ? "&" : "?") + "filter[price_from]=" + from : "") +
     (to ? (page || from ? "&" : "?") + "filter[price_to]=" + to : "") +

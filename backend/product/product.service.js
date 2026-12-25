@@ -33,7 +33,7 @@ export const getProducts = async (req, res) => {
             });
         }
 
-        if ((per_page * (page - 1)) + 1 > products.length) {
+        if ((per_page * (page - 1)) > products.length) {
             return res.status(404).json({ message: "Page not found" });
         }
 
@@ -42,8 +42,8 @@ export const getProducts = async (req, res) => {
         const meta = {
             current_page: page,
             last_page: Math.ceil(productsLength / per_page),
-            from: page === 1 ? 1 : (page - 1) * per_page + 1,
-            to: page === 1 ? per_page : page * per_page,
+            from: page === 1 ? Math.min(productsLength, 1) : (page - 1) * per_page + 1,
+            to: page === 1 ? Math.min(productsLength, per_page) : Math.min(page * per_page, productsLength),
             total: productsLength,
             per_page,
         };
@@ -55,6 +55,7 @@ export const getProducts = async (req, res) => {
                 meta
             });
     } catch (error) {
+        console.log(error);
         return res.status(500).json({ message: "Could not fetch products" });
     }
 };
