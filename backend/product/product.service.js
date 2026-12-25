@@ -59,3 +59,22 @@ export const getProducts = async (req, res) => {
         return res.status(500).json({ message: "Could not fetch products" });
     }
 };
+
+export const getProductById = async (req, res) => {
+    try {
+
+        const id = req.params.id;
+        const productsdb = fs.readFileSync(PRODUCT_DB_PATH, "utf8");
+        const parsedProducts = JSON.parse(productsdb);
+
+        const product = parsedProducts.find(product => product.id === parseInt(id));
+
+        if (!product) {
+            return res.status(404).json({ message: "Product not found" })
+        }
+
+        return res.status(200).json({ product });
+    } catch (error) {
+        return res.status(500).json({ message: "Could not fetch product" })
+    }
+};
