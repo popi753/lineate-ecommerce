@@ -4,3 +4,8 @@ export type Product = {
   img: string;
   price: number;
 };
+
+export type EnrichedProduct = Product & {
+  description: string;
+  quantity: number;
+};

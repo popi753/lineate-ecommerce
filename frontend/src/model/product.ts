@@ -1,4 +1,4 @@
-import type { Product, Meta } from "@/types";
+import type { Product, Meta, EnrichedProduct } from "@/types";
 import indexFetch from ".";
 
 export type onFetchProductsResult = {
@@ -34,6 +34,23 @@ export async function onFetchProducts({
     return result;
   } catch (error) {
     console.log("Products fetch failed in model:", error);
+    throw error;
+  }
+}
+
+export async function onFetchProduct({
+  id,
+}: {
+  id: string;
+}): Promise<{ product: EnrichedProduct }> {
+  try {
+    const result = await indexFetch({
+      uri: `product/${id}`,
+      method: "GET",
+    });
+    return result;
+  } catch (error) {
+    console.log("Fetching products failed in model:", error);
     throw error;
   }
 }
