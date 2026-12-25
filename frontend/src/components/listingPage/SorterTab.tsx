@@ -23,9 +23,9 @@ export default function SorterTab({ sort, setSort }: sorterProps) {
           <div className="items-start gap-2 px-2 py-2 dropdown-container">
             <p className="text-sm font-bold px-2">Sort by</p>
             <ul className="flex flex-col items-start">
-              <li className="text-sm hover:bg-gray-100 p-2 cursor-pointer" onClick={() => { setSort("created_at") }}> <span> New Products First </span></li>
-              <li className="text-sm hover:bg-gray-100 p-2 cursor-pointer" onClick={() => { setSort("-price") }}> <span> Price, high to low</span></li>
-              <li className="text-sm hover:bg-gray-100 p-2 cursor-pointer" onClick={() => { setSort("price") }}> <span> Price, low to high</span></li>
+              <li className="w-full text-left rounded-xl text-sm hover:bg-gray-200 p-2 cursor-pointer" onClick={() => { setSort("created_at") }}> <span> New Products First </span></li>
+              <li className="w-full text-left rounded-xl text-sm hover:bg-gray-200 p-2 cursor-pointer" onClick={() => { setSort("-price") }}> <span> Price, high to low</span></li>
+              <li className="w-full text-left rounded-xl text-sm hover:bg-gray-200 p-2 cursor-pointer" onClick={() => { setSort("price") }}> <span> Price, low to high</span></li>
             </ul>
           </div>
         </div>
